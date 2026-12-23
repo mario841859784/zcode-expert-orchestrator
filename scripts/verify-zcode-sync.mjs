@@ -116,13 +116,19 @@ console.log('V6 Python 工具');
   }
   if (!errors.length || !errors.some((e) => e.includes('tools/'))) ok('taskboard.py / bus.py / _ed25519.py 在位');
   if (existsSync(DSH)) {
-    let byteDiff = 0;
-    for (const f of ['taskboard.py', 'bus.py', '_ed25519.py']) {
-      const a = readFileSync(join(SKILL, 'tools', f));
-      const b = readFileSync(join(DSH, 'skills', 'expert-orchestration', 'tools', f));
-      if (!a.equals(b)) { byteDiff++; fail(`与上游不一致（字节级契约）：tools/${f}`); }
+    // 上游 3.0.3 retire taskboard & message bus：上游 tools/ 目录已空（taskboard.py 等缺失）→
+    // note 跳过字节级核对；上游文件在位时保持严格比对。
+    if (!existsSync(join(DSH, 'skills', 'expert-orchestration', 'tools', 'taskboard.py'))) {
+      notes.push(`上游 tools/taskboard.py 缺失（3.0.3 已 retire taskboard & message bus），跳过 Python 工具字节级核对`);
+    } else {
+      let byteDiff = 0;
+      for (const f of ['taskboard.py', 'bus.py', '_ed25519.py']) {
+        const a = readFileSync(join(SKILL, 'tools', f));
+        const b = readFileSync(join(DSH, 'skills', 'expert-orchestration', 'tools', f));
+        if (!a.equals(b)) { byteDiff++; fail(`与上游不一致（字节级契约）：tools/${f}`); }
+      }
+      if (!byteDiff) ok(`与上游 ${DSH} 字节一致`);
     }
-    if (!byteDiff) ok(`与上游 ${DSH} 字节一致`);
   } else {
     notes.push(`上游检出不在 ${DSH}——跳过 Python 工具字节级核对`);
   }

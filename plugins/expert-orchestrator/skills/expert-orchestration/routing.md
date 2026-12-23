@@ -5,6 +5,7 @@
 ## 使用说明
 
 - 专家名有两类来源：**合并花名册**（SKILL.md §6：bundled-core + 已启用外部来源，**主供给**，可查 `expert-sources/merged/roster.json`；跨源重名按去重代表规则选人，见 SKILL.md §6）与**自带库**（本技能 `experts/` 目录下真实存在的 `title`）。首选优先合并花名册；花名册无匹配或专家不可用时，按备选回退自带库。**Agency 花名册（dsh-agency-agents）为可选补充**：未安装 dsh-agency-agents 时本路由表完整可用；已安装时其花名册视为额外来源并入候选，不构成依赖——合并花名册优先，Agency 为可选补充。表中自带库为首选的条目，即按「首选优先合并花名册、无匹配回退自带库」预设后的回退结果，非例外。
+- **ZCode 形态注记**：ZCode 移植版主供给 = 本技能 `experts/`（bundled 11 位）+ 文件层 `~/.zcode/expert-orchestrator/experts/`（数量随装入变化，以 ls 实测为准）；`merged/roster.json` 与 `roster-aliases.json` 的来源包相对路径仅在装有本机 dsh 部署树（`~/.dsh/.agent-presets/expert-orchestrator/expert-sources/`）时作增员索引可用，缺失时按 SKILL.md §6 降级。
 - 惯用委派名 → 合并花名册 persona 的全量实测映射见 `roster-aliases.json`（28 条，grep `^name:` 实测校准；含 9 条替代已停用 legacy-adapted 兜底的最近项）；表中〔惯称 …〕括注即该映射的别名。
 - 用户自定义专家（custom 来源，设置页创建/编辑，上限 200 位）与来源包专家同等参与路由引用（以花名册 `name` 为准，见 SKILL.md §6 自定义专家语义）；被显式停用（disabled）的专家不进入候选。
 - 每条一行选择依据，说明"为什么选它"，避免把某一位当默认实施角色（SKILL.md §3）。
@@ -35,6 +36,9 @@
 | LLM / AI 应用 | llm-architect〔惯称 Llm Architect〕 | 提示词工程师 | 生产级 LLM 架构（微调、RAG、推理成本与安全）是专职领域；纯提示词编写用提示词工程师 |
 | 重构 / 遗留改造 | refactoring-specialist〔惯称 Refactoring Specialist〕 | 最小变更工程师〔惯称 低风险变更工程师〕 | 行为保持的结构性改造需专项方法；小范围收口改回最小变更工程师 |
 | git 实施 / 分支与历史操作 | git-workflow-manager | Git 工作流大师〔惯称 Git 工作流工程师〕 | 分支策略、rebase/合并收口、多方案分支对比属专职 git 工作流领域；任务书按默认约定启用工作树插件（见使用说明，能力探测门控在前） |
+| MCP 插件开发 | MCP 构建器 | 工作流架构师 | ZCode/dsh 插件与 MCP 生态开发是专职领域；涉及编排面与工作流拓扑设计切工作流架构师 |
+| NAS/Docker 自托管运维 | DevOps 自动化师 | docker-expert | 主机操作面（装依赖/部署发布/端口与代理）归 DevOps 自动化师；容器专项（镜像/卷/网络层排查）切 docker-expert |
+| 密码学信任面 | 身份信任架构师 | 安全架构师 | 身份/信任模型（签名、密钥、归因语义）设计属信任面专项；工程面漏洞排查与加固切安全架构师 |
 
 ## 维护约定
 

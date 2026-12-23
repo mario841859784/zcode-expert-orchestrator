@@ -10,6 +10,8 @@
 | [wshobson/agents](https://github.com/wshobson/agents) (MIT) | 4 | 独有技术栈：Julia、ARM Cortex、NVIDIA DGX 运维、LLM 微调 |
 | [jnMetaCode/agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh) (MIT) | 1 | 中文生态增量：搜索增长编排器 |
 
+口径注记：本清单为「来源声明与上游致谢」口径（自建 11+awesome 62+wshobson 4+agency-zh 1=78），实际随包派发面以 `skills/expert-orchestration/experts/` 目录（bundled-core 11 位）为准；外部来源专家在本机经 dsh 宿主设置页下载启用，或以文件层（`~/.zcode/expert-orchestrator/experts/`）装入 ZCode 侧。
+
 ## 来源：本项目自建
 
 | 分区 | 专家 | 适用任务 |
